@@ -289,7 +289,7 @@ input[type=checkbox]{accent-color:var(--ink)}
 .ufav{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:24px}.ufc{display:flex;gap:12px;align-items:flex-start;color:var(--i);text-decoration:none;border:1px solid var(--l);background:#fff;padding:10px}.ufc .mini{flex:none}.ufc small{font:12px var(--mono);color:var(--m)}
 .rvi blockquote p,.rvs blockquote p{border:0!important;padding:0!important;margin:0 0 6px}.ufc span{min-width:0}
 .vmore{margin:8px 0 24px}.vmore button{font:700 13px var(--mono)}.vm{width:min(980px,94vw);max-height:90vh;overflow:auto;border:2px solid var(--i);background:#FAF9F6;padding:24px;color:var(--i)}.vm::backdrop{background:rgba(17,17,17,.5)}.vmh{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}.vmh h2{margin:0}
-</style></head><body>
+.lmode{display:flex;gap:0;margin:12px 0}.lmode button{flex:1;padding:9px 12px;border:1px solid var(--l,#bbb);background:#fff;cursor:pointer;font:inherit}.lmode button[aria-selected=true]{background:#111;color:#fff;border-color:#111}#login[data-mode=in] .onlyup{display:none}#login[data-mode=up] .onlyin{display:none}.chk{display:flex!important;gap:8px;align-items:center;font-size:13px}.chk input{width:auto}</style></head><body>
 <header><div class="w top"><a class="logo" href="#inicio" aria-label="Entre ediciones, inicio"><svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><rect x="0" y="0" width="2" height="22" fill="#111"/><rect x="5" y="0" width="1" height="22" fill="#111"/><rect x="9" y="0" width="3" height="22" fill="#D4241A"/><rect x="15" y="0" width="1" height="22" fill="#111"/><rect x="18" y="0" width="2" height="22" fill="#111"/><rect x="23" y="0" width="1" height="22" fill="#111"/><rect x="27" y="0" width="3" height="22" fill="#111"/></svg><span>entre <i>ediciones</i></span></a><nav id="nav" aria-label="Principal"></nav><form id="sf" role="search" ><input id="q" aria-label="Buscar" placeholder="Título, autor, traductor, editorial o ISBN" style="flex:1;min-width:0"><button aria-label="Buscar">→</button></form><span id="acct" class="acct"></span></div></header>
 <main class="w" id="m"></main>
 <footer><div class="w foot"><a class="logo" href="#inicio" aria-label="Entre ediciones, inicio"><span>entre <i>ediciones</i></span></a><nav aria-label="Pie"><a href="#acerca">Acerca de</a><a href="#normas">Normas de edición</a><a href="#cambios">Cambios recientes</a><a href="#contacto">Contacto</a><a href="#privacidad">Privacidad</a><a href="#creditos">Créditos y licencias</a></nav><p>Los datos se publican con licencia CC BY-SA 4.0. Cada dato lleva su fuente.</p></div></footer>
@@ -1031,7 +1031,7 @@ function view(h){h=resolve(h);
   if(tab==='discusion')body=talkView('w-'+id);
   if(tab==='cambios')body=logList(S.log.filter(c=>c.ed==='w-'+id||es.some(e=>e.id===c.ed)));
   return `<div class="two"><div style="max-width:240px">${book(w,true)}${bestEd(id,es)}</div><div><h1 class="wt">${x(w.t)}</h1><p class="wa">${people[w.au]?`<a href="#autor-${w.au}">${x(P(w.au))}</a>`:x(w.au)}</p><div class="wtools">${followBtn('w-'+id)}<small>${nWatch('w-'+id)} ${nWatch('w-'+id)===1?'persona sigue':'personas siguen'} esta obra</small></div>${(()=>{const g=es.filter(e=>yr(e)<9000);if(!g.length)return '';const y0=Math.min(yr(g[0]),...g.map(yr)),y1=Math.max(2026,...g.map(yr)),sp=Math.max(1,y1-y0),ps=y=>(y-y0)/sp*100;return `<div class="wbc"><span class="bc2" role="img" aria-label="${es.length} ediciones entre ${y0} y ${y1}">${g.map((e,j)=>`<i${j?'':' class="f"'} style="left:${ps(yr(e))}%" title="${x(e.pub)} ${x(e.y)}"></i>`).join('')}</span><div class="wy"><span>${y0}</span><span>${es.length} ediciones${SOLO_ES?' en español':' · '+langs.length+' idiomas'}</span><span>${y1}</span></div></div>`})()}<div class="sc"><table><tr><th>Lengua original</th><td>${L[w.ol]||''}</td><td></td></tr>${WF.map(([f,n])=>`<tr><th>${n}</th><td>${editing===f?`<form class="r" data-edit="${f}" data-work="${id}"><input name="val" aria-label="${n}" value="${x(w[f])}" required><input name="src" aria-label="Fuente" placeholder="Fuente (obligatoria)" required><input name="sum" aria-label="Resumen de la edición" placeholder="Resumen: qué cambias y por qué"><button class="p">Guardar</button></form>`:x(w[f]||'Por completar')}</td><td><button data-field="${f}">${editing===f?'Cancelar':'Editar'}</button></td></tr>`).join('')}<tr><th>Registrado</th><td>${es.length} ediciones${SOLO_ES?' en español':' en '+langs.length+' idiomas'}</td><td></td></tr></table></div>${WK[w.au]?`<h3>Sobre ${x(P(w.au))}</h3><p>${x(people[w.au][2])}</p>${src(w.au)}`:''}</div></div>
-  <div class="tabs">${[['ediciones','Ediciones'],['ranking','Ranking'],['resenas','Reseñas'],['arbol','Árbol'],['tabla','Tabla'],['historia','Historia del texto'],['info','Aportaciones'],['discusion','Discusión'],['cambios','Historial']].map(t=>`<button data-tab="${t[0]}" aria-pressed="${tab===t[0]}">${t[1]}${t[0]==='ediciones'?`<small>${es.length}</small>`:t[0]==='resenas'&&revAll(id,es).length?`<small>${revAll(id,es).length}</small>`:t[0]==='discusion'&&(S.talk['w-'+id]||[]).length?`<small>${S.talk['w-'+id].length}</small>`:''}</button>`).join('')}<a class="tadd" href="#nueva-${id}">+ Añadir una edición</a><button type="button" class="tadd" data-olimp="${id}">Buscar más ediciones</button></div>${body}${vote(id,es)}`;}
+  <div class="tabs">${[['ediciones','Ediciones'],['ranking','Ranking'],['resenas','Reseñas'],['arbol','Árbol'],['tabla','Tabla'],['historia','Historia del texto'],['info','Aportaciones'],['discusion','Discusión'],['cambios','Historial']].map(t=>`<button data-tab="${t[0]}" aria-pressed="${tab===t[0]}">${t[1]}${t[0]==='ediciones'?`<small>${es.length}</small>`:t[0]==='resenas'&&revAll(id,es).length?`<small>${revAll(id,es).length}</small>`:t[0]==='discusion'&&(S.talk['w-'+id]||[]).length?`<small>${S.talk['w-'+id].length}</small>`:''}</button>`).join('')}<a class="tadd" href="#nueva-${id}">+ Añadir una edición</a></div>${body}${vote(id,es)}`;}
  if(k==='ed'){const e=allE().find(e=>e.id===id);if(e){const w=W(e.w),sib=allE().filter(o=>o.w===e.w).sort((a,b)=>yr(a)-yr(b)),i=sib.findIndex(o=>o.id===e.id),prev=sib[i-1],next=sib[i+1],same=sib.filter(o=>o.id!==e.id&&vkey(o)===vkey(e)),pool=same.length?same:sib.filter(o=>o.id!==e.id),at=Math.max(0,Math.min(pool.length-7,pool.filter(o=>yr(o)<yr(e)).length-3)),others=pool.slice(at,at+7),person=k=>k?(people[k]?`<a href="#autor-${k}">${x(P(k))}</a>`:x(k)):'';
  const val=f=>e[f]?x(e[f]):'',sec=(t,rows)=>{const r=rows.filter(a=>a[1]);return r.length?`<section><h2>${t}</h2><dl class="dl">${r.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></section>`:''};
  return `<p class="bc"><a href="#obra-${w.id}" data-back>← ${navN>0?'Volver':x(w.t)}</a><span>${prev?`<a href="#ed-${prev.id}">‹ ${x(prev.y)}</a>`:''} ${i+1} de ${sib.length} ${next?`<a href="#ed-${next.id}">${x(next.y)} ›</a>`:''}</span></p>
@@ -1054,7 +1054,8 @@ ${others.length?`<section class="more"><h2>${same.length?'Otras ediciones de est
  if(k==='editoriales'){const names=[...new Set(allE().map(e=>e.pub).filter(Boolean))].sort();return `<h1>Editoriales</h1>${names.map(n=>`<h2>${x(n)}</h2>${table(allE().filter(e=>e.pub===n))}`).join('')}`}
  if(k==='obras'){const all=allW().sort((a,b)=>a.t.localeCompare(b.t)),n=Math.max(1,Math.ceil(all.length/24));page=Math.min(page,n);return `<h1>Obras</h1><div class="g">${all.slice((page-1)*24,page*24).map(wcard).join('')}</div><p class="r">${Array.from({length:n},(_,i)=>`<button data-page="${i+1}" aria-pressed="${page===i+1}">${i+1}</button>`).join('')}</p>`}
  if(k==='cambios')return `<h1>Cambios recientes</h1><p class="lead">Todo lo que se ha cambiado en Entre ediciones, con su autor y su fuente. Cualquier cambio se puede revisar y deshacer.</p>${ME()?`<p><a href="#seguimiento">Ver solo las obras que sigo</a></p>`:''}${logList(S.log)}`;
- if(k==='entrar'){if(ME())return `<h1>Ya has entrado</h1><p>Estás como ${UL(S.me)}. <a href="#cuenta">Ir a tu cuenta</a>.</p>`;return `<div class="narrow"><h1>Entrar o crear una cuenta</h1><p class="lead">Con una cuenta puedes corregir datos, añadir ediciones, seguir obras y recibir avisos cuando otra persona las cambie.</p><form id="login" class="stack"><label>Correo electrónico<input name="email" type="email" autocomplete="email" required></label><label>Contraseña<input name="password" type="password" autocomplete="current-password" minlength="8" required></label><label>Nombre público (solo para crear cuenta)<input name="name" autocomplete="nickname" placeholder="Cómo te verán los demás"></label><p><button class="p" name="m" value="in">Entrar</button> <button type="submit" name="m" value="up">Crear cuenta</button></p><p id="lst" class="ee-muted" role="status"></p></form></div>`}
+ if(k==='clave'){return `<div class="narrow"><h1>Nueva contraseña</h1><form id="newpw" class="stack"><label>Nueva contraseña<input name="p1" type="password" autocomplete="new-password" minlength="8" required></label><label>Repítela<input name="p2" type="password" autocomplete="new-password" minlength="8" required></label><p><button class="p">Guardar contraseña</button></p><p id="lst" class="ee-muted" role="status"></p></form></div>`}
+ if(k==='entrar'){if(ME())return `<h1>Ya has entrado</h1><p>Estás como ${UL(S.me)}. <a href="#cuenta">Ir a tu cuenta</a>.</p>`;return `<div class="narrow"><h1>Entrar o crear una cuenta</h1><p class="lead">Con una cuenta puedes votar tu edición favorita, escribir reseñas, seguir obras y proponer correcciones.</p><div class="lmode" role="tablist"><button type="button" role="tab" data-lm="in" aria-selected="true">Ya tengo cuenta</button><button type="button" role="tab" data-lm="up" aria-selected="false">Crear cuenta</button></div><form id="login" class="stack" data-mode="in" novalidate><label class="onlyup">Nombre público<input name="name" autocomplete="nickname" maxlength="60" placeholder="Cómo te verán los demás"></label><label>Correo electrónico<input name="email" type="email" autocomplete="email" required></label><label>Contraseña<input name="password" id="pw1" type="password" autocomplete="current-password" minlength="8" required><small class="onlyup ee-muted" id="pwh">Mínimo 8 caracteres.</small></label><label class="onlyup">Repite la contraseña<input name="password2" type="password" autocomplete="new-password"></label><label class="chk"><input type="checkbox" id="pwshow"> Mostrar contraseña</label><p><button class="p" id="lgo" type="submit">Entrar</button></p><p class="onlyin"><button type="button" class="lnk" id="lforgot">He olvidado mi contraseña</button></p><p id="lst" class="ee-muted" role="status" aria-live="polite"></p><p id="lresend" hidden><button type="button" class="lnk" id="lres">Reenviar el correo de confirmación</button></p></form><p class="ee-muted"><small>Tu nombre público se muestra en tus votos y reseñas. Tu correo no lo ve nadie más.</small></p></div>`}
  if(k==='cuenta'){if(!ME())return view('entrar');const u=ME(),mine=S.log.filter(c=>c.u===S.me),al=S.alerts[S.me]||{mail:true,own:true};return `<div class="acc"><div><h1>Tu cuenta</h1><p><button type="button" id="logout" class="lnk">Cerrar sesión</button></p><p class="lead">${x(u.role)} desde ${new Date(u.since).toLocaleDateString('es-ES')} · <a href="#usuario-${S.me}">Ver tu página pública</a></p>
  <h2 class="lab">Perfil</h2><form id="acc" class="stack"><label>Nombre público<input name="name" value="${x(u.name)}" required></label><label>Correo<input name="email" type="email" value="${x(u.email)}"></label><label>Sobre ti<textarea name="bio">${x(u.bio)}</textarea></label>
  <fieldset><legend>Avisos</legend><label class="chk"><input type="checkbox" name="mail" ${al.mail?'checked':''}> Recibir por correo los cambios en obras que sigo</label><label class="chk"><input type="checkbox" name="own" ${al.own?'checked':''}> Seguir automáticamente las obras que edito</label></fieldset><button class="p">Guardar</button> <span id="st" role="status"></span></form>
@@ -1176,40 +1177,6 @@ document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.clos
  d.innerHTML=`<div class="vmh"><h2>${h?h.innerHTML:''}</h2><button type="button" data-x>Cerrar ✕</button></div><div class="pw">${[...g.children].map(c=>c.outerHTML.replace(' hidden=""','')).join('')}</div>`;
  document.body.append(d);d.showModal();const close=()=>{d.close();d.remove()};d.addEventListener('click',e=>{if(e.target===d||(e.target.closest&&e.target.closest('[data-x]'))||(e.target.closest&&e.target.closest('a')))close()});addEventListener('hashchange',close,{once:true})})})();
 /* Datos de prueba: 20 obras seguidas por Lucía (se aplica una sola vez) */
-/* Importador de ediciones desde Open Library (se ejecuta en el navegador; solo ediciones en español) */
-const OLB='https://openlibrary.org',olN=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-const olGet=async p=>{for(let i=0;i<3;i++){const r=await fetch(OLB+p);if(r.status===429||r.status>=500){await new Promise(z=>setTimeout(z,4000*(i+1)));continue}if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}throw new Error('Open Library no responde')};
-const olIsbnKey=s=>{const d=String(s||'').replace(/[^0-9Xx]/g,'');return d.length===13?d.slice(3,12):d.length===10?d.slice(0,9):''};
-async function olFindWorks(title,author){
- const last=olN(author).split(' ').filter(Boolean).pop()||'',t=olN(title),out=[];
- const j=await olGet(`/search.json?title=${encodeURIComponent(title)}&author=${encodeURIComponent(author)}&fields=key,title,author_name,edition_count&limit=10`);
- (j.docs||[]).forEach(d=>{const dt=olN(d.title),au=olN((d.author_name||[]).join(' '));if((dt===t||dt.startsWith(t+' ')||t.startsWith(dt+' ')&&dt.length>6)&&au.includes(last))out.push(d.key)});
- return out.slice(0,4)}
-async function olEditions(key){const all=[];for(let off=0;off<500;off+=100){const j=await olGet(`${key}/editions.json?limit=100&offset=${off}`);const es=j.entries||[];all.push(...es);if(es.length<100||all.length>=(j.size||0))break;await new Promise(z=>setTimeout(z,600))}return all}
-function olMap(x,wid){
- const langs=(x.languages||[]).map(l=>String(l.key||'').split('/').pop());if(langs.length&&!langs.includes('spa'))return null;
- const y=(String(x.publish_date||'').match(/\b(1[5-9]\d\d|20\d\d)\b/)||[''])[0],isbn=(x.isbn_13||x.isbn_10||[])[0]||'',pub=(x.publishers||[])[0]||'';
- if(!y&&!pub&&!isbn)return null;
- const id='ol-'+String(x.key||'').split('/').pop();
- return {id,w:wid,l:'es',y,pub:String(pub).slice(0,80),city:String((x.publish_places||[])[0]||'').slice(0,60),tr:'',note:'Importada de Open Library',isbn:String(isbn),pag:x.number_of_pages?String(x.number_of_pages):'',col:String((x.series||[])[0]||'').slice(0,80),ol:String(x.key||''),cv:(x.covers||[]).find(c=>c>0)?`https://covers.openlibrary.org/b/id/${(x.covers||[]).find(c=>c>0)}-M.jpg`:''}}
-async function olImportWork(w,existing,author){
- const keys=await olFindWorks(w.t,author),seen=new Set(existing.map(e=>olIsbnKey(e.isbn)).filter(Boolean)),seenP=new Set(existing.map(e=>olN(e.pub)+'|'+e.y)),ids=new Set(existing.map(e=>e.id)),res=[];
- for(const k of keys){let es=[];try{es=await olEditions(k)}catch(e){continue}
-  for(const x of es){const m=olMap(x,w.id);if(!m||ids.has(m.id))continue;const ik=olIsbnKey(m.isbn),pk=olN(m.pub)+'|'+m.y;if(ik&&seen.has(ik))continue;if(!ik&&m.pub&&m.y&&seenP.has(pk))continue;if(ik)seen.add(ik);seenP.add(pk);ids.add(m.id);res.push(m)}
-  await new Promise(z=>setTimeout(z,700))}
- return res}
-
-/* UI importador */
-const olAuthor=w=>String(P(w.au)||'');
-const olLog=(()=>{try{return JSON.parse(localStorage.getItem('eeol1')||'{}')}catch(e){return {}}})(),olSaveLog=()=>{try{localStorage.setItem('eeol1',JSON.stringify(olLog))}catch(e){}};
-async function olRun(w,st){const r=await olImportWork(w,allE0().filter(e=>e.w===w.id),olAuthor(w));r.forEach(e=>S.eds.push(e));olLog[w.id]=Date.now();olSaveLog();if(r.length)save();return r.length}
-let olBusy=false;
-async function olBatch(btn,only){if(olBusy)return;olBusy=true;const ws=(only?[only]:allW()).filter(w=>only||!olLog[w.id]);let n=0,i=0,b0=0;
- for(const w of ws){i++;btn.textContent=`Importando ${i}/${ws.length} · ${w.t.slice(0,24)} · +${n}`;try{n+=await olRun(w)}catch(e){b0=(b0||0)+1;btn.title='Último error: '+e.message;await new Promise(z=>setTimeout(z,3000))}await new Promise(z=>setTimeout(z,700))}
- olBusy=false;btn.textContent=`Listo: +${n} ediciones`+(b0?` (${b0} errores de red)`:'');try{draw()}catch(e){}}
-(function(){const b=document.createElement('button');b.id='olbtn';b.type='button';b.textContent='Importar ediciones (Open Library)';b.style.cssText='position:fixed;right:12px;bottom:12px;z-index:50;font:12px system-ui;padding:8px 12px;border:1px solid #888;background:#fff;border-radius:6px;cursor:pointer;max-width:70vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis';b.onclick=()=>olBatch(b);document.body.appendChild(b);
- document.addEventListener('click',async ev=>{const t=ev.target.closest&&ev.target.closest('button[data-olimp]');if(!t)return;const w=W(t.dataset.olimp);if(w)await olBatch(t,w)});})();
-
 /* ===== Cuentas y datos compartidos (Supabase) ===== */
 const SBURL='https://fbvysnehinaowxlquxyw.supabase.co',SBKEY='sb_publishable_F6JKA_g7NOOPXbaLUAQtKQ_kmMSnCL-';
 let SB=null,LAST={v:{},r:{},f:[]},pushT=null,pushing=false,pushAgain=false;
@@ -1244,7 +1211,7 @@ async function doPush(){if(pushing){pushAgain=true;return}pushing=true;const me=
   const res=await Promise.all(ups.concat(dels));const bad=res.find(r0=>r0&&r0.error);
   if(bad)throw bad.error;
   LAST={v:nv,r:Object.fromEntries(Object.entries(nr).filter(([k,r0])=>r0.obra)),f:nf};
- }catch(e){console.warn('Sincronización pendiente',e);const b=document.getElementById('olbtn');if(b)b.title='Sin sincronizar: '+(e.message||e)}
+ }catch(e){console.warn('Sincronización pendiente',e);}
  pushing=false;if(pushAgain){pushAgain=false;schedPush()}}
 async function onSession(ses){
  if(ses&&ses.user){const u=ses.user;S.me=u.id;cloudUser(u.id,(u.user_metadata&&u.user_metadata.name)||(u.email||'').split('@')[0],(u.created_at||'').slice(0,10));S.users[u.id].email=u.email||'';
@@ -1257,24 +1224,43 @@ function startCloud(){
  SB=window.__SBMOCK||(window.supabase&&window.supabase.createClient(SBURL,SBKEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}));
  if(!SB)return;
  SB.auth.getSession().then(({data})=>onSession(data&&data.session));
- SB.auth.onAuthStateChange((ev,ses)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT'||ev==='USER_UPDATED')setTimeout(()=>onSession(ses),0)})}
-document.addEventListener('submit',async ev=>{const f=ev.target;if(!f||f.id!=='login')return;ev.preventDefault();ev.stopImmediatePropagation();
- const o=Object.fromEntries(new FormData(f)),st=document.getElementById('lst'),mode=(ev.submitter&&ev.submitter.value)||'in';
- const say=t=>{if(st)st.textContent=t};
- if(!SB){say('No se puede conectar con el servidor ahora mismo. Inténtalo en un momento.');return}
- if(!o.email||!o.password||o.password.length<8){say('Escribe tu correo y una contraseña de al menos 8 caracteres.');return}
- say('Un momento…');
+ SB.auth.onAuthStateChange((ev,ses)=>{if(ev==='PASSWORD_RECOVERY'){setTimeout(()=>{location.hash='clave'},0)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT'||ev==='USER_UPDATED')setTimeout(()=>onSession(ses),0)})}
+const lsay=t=>{const s=document.getElementById('lst');if(s)s.textContent=t};
+const pwScore=s=>{let n=0;if(s.length>=8)n++;if(s.length>=12)n++;if(/[a-z]/.test(s)&&/[A-Z]/.test(s))n++;if(/\d/.test(s))n++;if(/[^A-Za-z0-9]/.test(s))n++;return n};
+const okMail=s=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
+const redir=()=>location.origin+location.pathname;
+document.addEventListener('click',async ev=>{const t=ev.target.closest&&ev.target.closest('[data-lm],#lforgot,#lres');if(!t)return;const f=document.getElementById('login');if(!f)return;
+ if(t.dataset.lm){const up=t.dataset.lm==='up';f.dataset.mode=t.dataset.lm;document.querySelectorAll('.lmode button').forEach(b=>b.setAttribute('aria-selected',String(b===t)));document.getElementById('lgo').textContent=up?'Crear cuenta':'Entrar';document.getElementById('pw1').autocomplete=up?'new-password':'current-password';lsay('');return}
+ const em=(f.elements.email.value||'').trim();
+ if(t.id==='lforgot'){if(!okMail(em)){lsay('Escribe primero tu correo en el campo de arriba.');return}if(!SB){lsay('Sin conexión con el servidor.');return}lsay('Enviando…');const {error}=await SB.auth.resetPasswordForEmail(em,{redirectTo:redir()+'#clave'});lsay(error?('No se pudo enviar: '+error.message):'Si ese correo tiene cuenta, te hemos enviado un enlace para elegir una contraseña nueva.')}
+ if(t.id==='lres'){if(!okMail(em)||!SB)return;const {error}=await SB.auth.resend({type:'signup',email:em,options:{emailRedirectTo:redir()}});lsay(error?('No se pudo reenviar: '+error.message):'Correo reenviado. Revisa también la carpeta de spam.')}});
+document.addEventListener('change',ev=>{if(ev.target&&ev.target.id==='pwshow'){document.querySelectorAll('#login input[name^=password]').forEach(i=>i.type=ev.target.checked?'text':'password')}});
+document.addEventListener('input',ev=>{if(ev.target&&ev.target.id==='pw1'){const f=document.getElementById('login');if(f&&f.dataset.mode==='up'){const n=pwScore(ev.target.value),h=document.getElementById('pwh');if(h)h.textContent='Mínimo 8 caracteres. Seguridad: '+(n<=2?'baja':n<=3?'media':'alta')}}});
+document.addEventListener('submit',async ev=>{const f=ev.target;
+ if(f&&f.id==='newpw'){ev.preventDefault();ev.stopImmediatePropagation();const o=Object.fromEntries(new FormData(f));if(o.p1.length<8){lsay('Mínimo 8 caracteres.');return}if(o.p1!==o.p2){lsay('Las contraseñas no coinciden.');return}const {error}=await SB.auth.updateUser({password:o.p1});if(error){lsay(error.message);return}lsay('Contraseña cambiada.');setTimeout(()=>location.hash='cuenta',800);return}
+ if(!f||f.id!=='login')return;ev.preventDefault();ev.stopImmediatePropagation();
+ const o=Object.fromEntries(new FormData(f)),up=f.dataset.mode==='up',email=(o.email||'').trim();
+ const res=document.getElementById('lresend');if(res)res.hidden=true;
+ if(!SB){lsay('No se puede conectar con el servidor ahora mismo. Inténtalo en un momento.');return}
+ if(!okMail(email)){lsay('Ese correo no parece válido.');return}
+ if(!o.password||o.password.length<8){lsay('La contraseña debe tener al menos 8 caracteres.');return}
+ const btn=document.getElementById('lgo');btn.disabled=true;lsay('Un momento…');
  try{
-  if(mode==='up'){
-   if(!(o.name||'').trim()){say('Elige un nombre público para tu cuenta.');return}
-   try{localStorage.setItem('ee_pendname',o.name.trim())}catch(e){}
-   const {data,error}=await SB.auth.signUp({email:o.email,password:o.password,options:{data:{name:o.name.trim()}}});
+  if(up){
+   const name=(o.name||'').trim();
+   if(name.length<2){lsay('Elige un nombre público de al menos 2 caracteres.');return}
+   if(o.password!==o.password2){lsay('Las contraseñas no coinciden.');return}
+   try{localStorage.setItem('ee_pendname',name)}catch(e){}
+   const {data,error}=await SB.auth.signUp({email,password:o.password,options:{data:{name},emailRedirectTo:redir()}});
    if(error)throw error;
-   if(!data.session){say('Cuenta creada. Te hemos enviado un correo: confirma la dirección y vuelve para entrar.');return}
+   if(data.user&&data.user.identities&&data.user.identities.length===0){lsay('Ese correo ya tiene cuenta: pulsa «Ya tengo cuenta» para entrar, o usa «He olvidado mi contraseña».');return}
+   if(!data.session){lsay('Cuenta creada. Te hemos enviado un correo a '+email+': pulsa el enlace para confirmarla y vuelve aquí para entrar.');if(res)res.hidden=false;return}
    location.hash='cuenta'}
-  else{const {error}=await SB.auth.signInWithPassword({email:o.email,password:o.password});if(error)throw error;location.hash='cuenta'}
- }catch(e){const m=String(e.message||e);say(/Invalid login/i.test(m)?'Correo o contraseña incorrectos (¿has confirmado el correo?).':/registered|already/i.test(m)?'Ese correo ya tiene cuenta: prueba a entrar.':m)}
+  else{const {error}=await SB.auth.signInWithPassword({email,password:o.password});if(error)throw error;location.hash='cuenta'}
+ }catch(e){const m=String(e.message||e);if(/not confirmed/i.test(m)){lsay('Tienes que confirmar tu correo antes de entrar.');if(res)res.hidden=false}else lsay(/Invalid login/i.test(m)?'Correo o contraseña incorrectos.':/rate limit|too many/i.test(m)?'Demasiados intentos. Espera unos minutos.':/registered|already/i.test(m)?'Ese correo ya tiene cuenta: prueba a entrar.':m)}
+ finally{if(btn)btn.disabled=false}
 },true);
+document.addEventListener('submit',ev=>{const f=ev.target;if(f&&f.id==='acc'&&SB&&S.me){const n=String(new FormData(f).get('name')||'').trim().slice(0,60);if(n.length>=2)SB.from('perfiles').update({nombre_publico:n}).eq('id',S.me).then(()=>{})}},true);
 document.addEventListener('click',async ev=>{const b=ev.target.closest&&ev.target.closest('#logout');if(!b)return;if(SB){await SB.auth.signOut()}else{S.me=null;save();draw()}location.hash='';});
 (function(){if(window.__SBMOCK||window.supabase){startCloud();return}const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=startCloud;s.onerror=()=>{};document.head.appendChild(s)})();
 (function(){return;if(S.seed20)return;const id=Object.keys(S.users||{}).find(k=>/^luc[ií]a/i.test((S.users[k]||{}).name||''));if(!id)return;const l=(S.watch[id]||=[]);allW().filter(w=>!l.includes('w-'+w.id)).slice(0,Math.max(0,20-l.length)).forEach(w=>l.push('w-'+w.id));S.seed20=1;save();try{draw()}catch(e){}})();
