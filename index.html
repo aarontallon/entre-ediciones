@@ -305,6 +305,8 @@ input[type=checkbox]{accent-color:var(--ink)}
 .cta2{background:var(--ink);color:#fff;padding:32px;align-self:start}.cta2 p{margin:0 0 8px}.cta2 p:first-child{font:400 30px/1.1 var(--serif)}.cta2 .ee-muted{color:#B9B5AC;margin-bottom:24px}.cta2 .btn{background:#fff!important;color:var(--ink)!important;padding:12px 18px;font:700 15px var(--mono)}.cta2 .btn:hover{background:var(--rubric)!important;color:#fff!important}.cta2 .lnk2{white-space:nowrap;color:#fff;font:14px var(--mono);margin-left:14px}
 @media(max-width:860px){.f2,.comm{grid-template-columns:1fr}.three{grid-template-columns:1fr}.three>div{border-right:0;border-bottom:1px solid var(--line);padding:24px 0!important}.nums3{grid-template-columns:1fr 1fr}.note.n2{display:none}.lp{margin-top:64px}}
 .cta2 .btn{padding:0 20px!important;min-height:48px}.comm .lbl{margin-top:0}.cta2b{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}.cta2 .btn{display:inline-flex;align-items:center;min-height:48px;line-height:1}.cta2 .lnk2{margin-left:0!important;text-underline-offset:4px}.comm{align-items:start}
+.hl{list-style:none;padding:0;margin:24px 0;border-top:1px solid var(--rule)}.hl li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}.hl small{display:block;color:var(--ink-muted);font:13px var(--mono);margin-top:4px}.eh{margin-top:48px}@media(max-width:600px){.hl li{grid-template-columns:1fr;gap:4px}}
+form[data-hito] .p{white-space:nowrap;padding:0 20px;justify-self:start}form[data-hito]{border-top:0}
 </style></head><body>
 <header><div class="w top"><a class="logo" href="#inicio" aria-label="Entre ediciones, inicio"><svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><rect x="0" y="0" width="2" height="22" fill="#111"/><rect x="5" y="0" width="1" height="22" fill="#111"/><rect x="9" y="0" width="3" height="22" fill="#D4241A"/><rect x="15" y="0" width="1" height="22" fill="#111"/><rect x="18" y="0" width="2" height="22" fill="#111"/><rect x="23" y="0" width="1" height="22" fill="#111"/><rect x="27" y="0" width="3" height="22" fill="#111"/></svg><span>entre <i>ediciones</i></span></a><nav id="nav" aria-label="Principal"></nav><form id="sf" role="search" ><input id="q" aria-label="Buscar" placeholder="Título, autor, traductor, editorial o ISBN" style="flex:1;min-width:0"><button aria-label="Buscar">→</button></form><span id="acct" class="acct"></span></div></header>
 <main class="w" id="m"></main>
@@ -982,6 +984,10 @@ const cover=e=>{const src=S.cov[e.id]||COV0[e.id]||(e.isbn?'https://covers.openl
 const mini=e=>`<a class="mini" href="#ed-${e.id}" tabindex="-1" aria-hidden="true">${cover(e).replace('-L.jpg','-S.jpg').replace('<img ','<img loading="lazy" ')}</a>`;
 const card=e=>`<div class="ecard"><a href="#ed-${e.id}" tabindex="-1" aria-hidden="true">${cover(e)}</a><p class="cap"><a href="#ed-${e.id}">${x(e.pub||e.city||'Editorial por confirmar')}</a><small>${[x(e.y),L[e.l],e.tr?x(P(e.tr)):''].filter(Boolean).join(' · ')}</small></p></div>`;
 const wcard=w=>`<div><a href="#obra-${w.id}" aria-label="${x(w.t)}">${book(w)}</a><p><a href="#obra-${w.id}"><b>${x(w.t)}</b></a><br><small>${allE().filter(e=>e.w===w.id).length} ediciones</small></p></div>`;
+const hitos=v=>Array.isArray(v)?v.map(a=>[a[0],a[1],'','']):String(v||'').split('\n').filter(Boolean).map(l=>{const p=l.split('|');return[p[0]||'',p[1]||'',p[2]||'',p[3]||'']});
+const hitosTxt=a=>a.map(h=>h.map(z=>String(z).replace(/[|\n]/g,' ')).join('|').replace(/\|+$/,'')).join('\n');
+const hitoList=(a,own)=>a.length?`<ol class="hl">${a.map(h=>`<li><b class="ee-mono">${x(h[0]||'s. f.')}</b><span>${x(h[1])}${h[3]&&allE().some(e=>e.id===h[3])?` <a href="#ed-${x(h[3])}">Ver edición</a>`:''}${h[2]?`<small> Fuente: ${x(h[2])}</small>`:''}</span></li>`).join('')}</ol>`:`<p class="ee-muted">${own}</p>`;
+const hitoForm=(key,es)=>ME()?`<form class="c f" data-hito="${key}"><label>Año o fecha<input name="y" placeholder="1968" required></label><label>Fuente<input name="src" placeholder="Obligatoria" required></label>${es?`<label>Edición relacionada (opcional)<select name="ed"><option value="">Ninguna</option>${es.map(e=>`<option value="${x(e.id)}">${x([e.pub||e.city||'Sin editorial',e.y].filter(Boolean).join(', '))}</option>`).join('')}</select></label>`:''}<label style="grid-column:1/-1">Qué ocurrió<textarea name="txt" required placeholder="${es?'Por ejemplo: primera edición con el texto revisado por el autor.':'Por ejemplo: corrige erratas de la edición anterior y parte del texto de Era, 1968.'}"></textarea></label><button class="p">Añadir a la historia</button></form>`:`<p><a href="#entrar">Entra</a> para añadir a la historia.</p>`;
 const infoBlock=k=>`<h2>Información aportada</h2>${(S.info[k]||[]).map(i=>`<div class="c"><b>${x(i.tipo)}</b><br>${x(i.txt)}<br><small>${UL(i.u||'aaron')} · Fuente: ${x(i.src||'sin indicar')}</small></div>`).join('')||'<p><small>Todavía no hay aportaciones.</small></p>'}
 <form class="c f" data-info="${k}"><label>Qué añades<select name="tipo"><option>Dato</option><option>Corrección</option><option>Opinión sobre la edición</option><option>Dónde encontrarla</option></select></label><label>Fuente<input name="src"></label><label style="grid-column:1/-1">Información<textarea name="txt" required></textarea></label><button class="p">Añadir información</button></form>`;
 const pick=e=>`<input type="checkbox" class="pick" data-pick="${e.id}" aria-label="Comparar ${x(e.pub)} ${x(e.y)}"${S.cmp.includes(e.id)?' checked':''}>`;
@@ -1041,7 +1047,7 @@ function view(h){h=resolve(h);
   if(tab==='tabla')body=table(es);
   if(tab==='ranking')body=rankView(id,es);
   if(tab==='resenas')body=revView(id,es);
-  if(tab==='historia')body=(w.hist||[]).map(a=>`<div class="c"><b>${x(a[0])}</b> · ${x(a[1])}</div>`).join('')||'<p>Sin historia todavía.</p>';
+  if(tab==='historia')body=`<h2>Historia del texto</h2><p class="ee-muted">Cómo se escribió, se publicó y se fijó el texto de la obra. La historia de cada edición concreta está en su ficha.</p>${hitoList(hitos(w.hist),'Sin historia todavía. Añade el primer hito.')}${hitoForm('w-'+id,es)}`;
   if(tab==='arbol')body=tree(es);
   if(tab==='info')body=infoBlock('w-'+id);
   if(tab==='discusion')body=talkView('w-'+id);
@@ -1059,6 +1065,7 @@ ${sec('El libro',[['Páginas',val('pag')],['Páginas preliminares',val('prel')],
 ${e.fte?`<p><small>Fuentes: ${e.fte.map(([n,u])=>`<a href="${x(u)}" target="_blank" rel="noopener">${x(n)}</a>`).join(' · ')}</small></p>`:''}
 ${e.isbn?`<p><a href="https://search.worldcat.org/search?q=bn%3A${x(e.isbn)}" target="_blank" rel="noopener">Buscar en bibliotecas</a></p>`:''}
 
+<section class="eh"><h2>Historia de esta edición</h2>${hitoList(hitos(e.hist),'Todavía nadie ha contado qué cambia esta edición respecto a otras: revisiones, texto de partida, erratas corregidas.')}${hitoForm(id,null)}</section>
 ${revBlock(e)}
 ${printings(id)}
 ${photos(id)}
@@ -1159,6 +1166,7 @@ document.addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target,o=
  if(f.dataset.work){const w=W(f.dataset.work),k=f.dataset.edit,key='w-'+w.id;record({ed:key,f:k,old:w[k]||'',val:o.val,src:o.src,sum:o.sum,what:WF.find(a=>a[0]===k)[1]+' · '+w.t});(S.over[key]||={})[k]=o.val;editing='';save();draw();return}
  if(f.dataset.edit){const e=allE().find(e=>e.id===f.dataset.id),k=f.dataset.edit;record({ed:e.id,f:k,old:e[k]||'',val:o.val,src:o.src,sum:o.sum,what:FIELDS.find(a=>a[0]===k)[1]+' · '+W(e.w).t+', '+e.pub});(S.over[e.id]||={})[k]=o.val;editing='';save();draw();return}
  if(f.id==='isbn'){query=o.n.replace(/[- ]/g,'');const e=allE().find(e=>e.isbn===query);location.hash=e?'ed-'+e.id:'buscar';return}
+ if(f.dataset.hito){if(needLogin())return;const key=f.dataset.hito,isW=key.startsWith('w-'),cur=isW?W(key.slice(2)):allE().find(e=>e.id===key),old=hitosTxt(hitos(cur.hist)),nw=hitosTxt(hitos(cur.hist).concat([[o.y,o.txt,o.src,o.ed||'']]));record({ed:key,f:'hist',old:old,val:nw,src:o.src,sum:'Nuevo hito: '+o.y,what:'Historia · '+(isW?cur.t:W(cur.w).t+', '+cur.pub)});(S.over[key]||={}).hist=nw;save();draw();return}
  if(f.dataset.info){if(needLogin())return;(S.info[f.dataset.info]||=[]).push({...o,u:S.me,t:Date.now()});const pg=f.dataset.info.startsWith('w-')?f.dataset.info:null;if(pg){follow(pg,true);notify(pg,'aporte',0,'Nueva aportación en '+pageName(pg))}save();draw();return}
  if(f.id==='new'){if(needLogin())return;let w=f.dataset.w;if(!w){w='u'+Date.now();S.works.push({id:w,t:o.title,au:o.author,ol:o.l,year:o.y,intro:''})}const id='e'+Date.now();S.eds.push({...o,id,w});record({ed:id,f:'alta',old:'',val:(o.pub||'')+' '+(o.y||''),src:'Alta manual',sum:'Nueva edición',what:'Nueva edición · '+(W(w)||{t:o.title}).t});save();location.hash='ed-'+id}});
 let navN=0,popped=false,curY=0,prevHash=location.hash;const seen={};
